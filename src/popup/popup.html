@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyLinkShelf</title>
+    <link rel="stylesheet" href="../shared/base.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup">
+      <!-- Header -->
+      <header class="popup__header">
+        <img src="../assets/icons/icon-32.png" alt="" class="popup__logo" width="20" height="20" />
+        <span class="popup__title">MyLinkShelf</span>
+        <button type="button" class="btn btn-ghost popup__library-btn" id="open-library-btn" title="Open Library">
+          ☰ Library
+        </button>
+      </header>
+
+      <!-- Unsupported page message -->
+      <div class="popup__unsupported" id="unsupported-msg" hidden>
+        <p class="popup__unsupported-text">This page can't be saved.</p>
+        <p class="popup__unsupported-sub">MyLinkShelf only saves http and https pages.</p>
+      </div>
+
+      <!-- Already saved message -->
+      <div class="popup__duplicate" id="duplicate-msg" hidden>
+        <p class="popup__duplicate-text">Already saved in <strong id="duplicate-category"></strong></p>
+        <button type="button" class="btn btn-secondary" id="edit-existing-btn">Edit</button>
+      </div>
+
+      <!-- Save form -->
+      <form class="popup__form" id="save-form" novalidate>
+        <!-- Title -->
+        <div class="form-group">
+          <label class="form-label" for="title-input">Title</label>
+          <input
+            type="text"
+            id="title-input"
+            class="form-input"
+            placeholder="Page title"
+            aria-required="true"
+            autocomplete="off"
+          />
+        </div>
+
+        <!-- Category -->
+        <div class="form-group">
+          <label class="form-label" for="category-input">Category</label>
+          <div class="combobox" id="category-combobox">
+            <input
+              type="text"
+              id="category-input"
+              class="form-input combobox__input"
+              placeholder="Pick or create a category"
+              role="combobox"
+              aria-expanded="false"
+              aria-controls="category-listbox"
+              aria-autocomplete="list"
+              aria-required="true"
+              autocomplete="off"
+            />
+            <ul
+              class="combobox__listbox"
+              id="category-listbox"
+              role="listbox"
+              aria-label="Categories"
+              hidden
+            ></ul>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label class="form-label" for="description-input">
+            Description
+            <span class="form-label__optional">(optional)</span>
+          </label>
+          <textarea
+            id="description-input"
+            class="form-textarea"
+            placeholder="One-line note about this link"
+            rows="2"
+            maxlength="200"
+          ></textarea>
+          <div class="form-char-count">
+            <span id="desc-count" aria-live="polite" aria-atomic="true">0 / 200</span>
+          </div>
+        </div>
+
+        <!-- Tags -->
+        <div class="form-group">
+          <label class="form-label" for="tags-input">
+            Tags
+            <span class="form-label__optional">(optional, comma-separated)</span>
+          </label>
+          <input
+            type="text"
+            id="tags-input"
+            class="form-input"
+            placeholder="react, tutorial, css"
+            autocomplete="off"
+          />
+        </div>
+
+        <!-- Error message -->
+        <div class="form-error" id="form-error" role="alert" aria-live="assertive" hidden></div>
+
+        <!-- Actions -->
+        <div class="popup__actions">
+          <button type="submit" class="btn btn-primary popup__save-btn" id="save-btn">
+            Save
+          </button>
+        </div>
+      </form>
+
+      <!-- Success state -->
+      <div class="popup__success" id="success-msg" hidden>
+        <span class="popup__success-icon">✓</span>
+        <span class="popup__success-text">Saved!</span>
+      </div>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
