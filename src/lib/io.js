@@ -345,7 +345,7 @@ export function parseCsvImport(csv) {
 
   for (let i = 1; i < allRows.length; i++) {
     const row = allRows[i];
-    if (row.every(f => !f.trim())) continue; // skip blank rows
+    if (row.length === 1 && !row[0].trim()) continue; // skip truly blank lines
 
     const url = (row[urlIdx] ?? '').trim();
     const title = (row[titleIdx] ?? '').trim();

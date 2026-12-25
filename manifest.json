@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "MyLinkShelf",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Save links into categories with a one-line description, then search them later.",
   "action": {
     "default_popup": "src/popup/popup.html",

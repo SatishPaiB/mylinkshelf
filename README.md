@@ -3,7 +3,7 @@
 **Save any link — YouTube videos, blogs, articles, docs — into categories with a one-line description and tags, then find it instantly with search.**
 A smarter alternative to browser bookmarks. All data stays in your browser.
 
-> 🚧 **Status:** in active development (v0.1). Features below are the v1 plan; see [`specs/`](specs/) for progress.
+> ✅ **Status:** v1.0.0 — all Phase 1 features complete. Install via the Chrome Web Store or load unpacked for development.
 
 ---
 
@@ -85,11 +85,11 @@ mylinkshelf/
 
 ## Roadmap
 
-- [ ] **M1** Project skeleton
-- [ ] **M2** Quick-save popup
-- [ ] **M3** Library page
-- [ ] **M4** Search
-- [ ] **M5** Backup & shortcuts
+- [x] **M1** Project skeleton
+- [x] **M2** Quick-save popup
+- [x] **M3** Library page
+- [x] **M4** Search
+- [x] **M5** Backup & shortcuts
 - [ ] **Phase 2** Companion website & cross-device sync
 
 ## Privacy

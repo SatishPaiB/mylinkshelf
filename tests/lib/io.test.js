@@ -158,7 +158,7 @@ const csvStore = {
 describe('exportToCsv', () => {
   it('first row is the expected header', () => {
     const rows = exportToCsv(csvStore).split('\r\n');
-    expect(rows[0]).toBe('title,url,description,category,tags,type,status,pinned');
+    expect(rows[0]).toBe('title,url,description,category,tags,type,status,pinned,thumbnailUrl,favIconUrl');
   });
 
   it('excludes soft-deleted links', () => {
@@ -314,7 +314,7 @@ describe('mergeCsvImport', () => {
       schemaVersion: 1,
       categories: {},
       links: {
-        'link-x': { id: 'link-x', url: 'https://example.com', normalizedUrl: 'https://example.com', title: 'Existing', description: '', categoryId: '', tags: [], domain: 'example.com', type: 'other', status: 'unread', pinned: false, createdAt: 1, updatedAt: 1 },
+        'link-x': { id: 'link-x', url: 'https://example.com', normalizedUrl: 'https://example.com/', title: 'Existing', description: '', categoryId: '', tags: [], domain: 'example.com', type: 'other', status: 'unread', pinned: false, createdAt: 1, updatedAt: 1 },
       },
     };
     const result = minimalResult({
